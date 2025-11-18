@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Page</title>
+
+<!-- html2pdf.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+
+        /* ⭐ Updated Background Color (soft gradient) */
+        background: linear-gradient(135deg, #dce9f9, #f7fbff);
+    }
+
+    .container {
+        width: 90%;
+        max-width: 800px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #444;
+    }
+
+    p, li {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+
+    .download-btn {
+        display: block;
+        width: fit-content;
+        padding: 12px 25px;
+        background: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin: 30px auto 0;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .download-btn:hover {
+        background: #1f7a33;
+    }
+
+    .back-btn {
+        display: block;
+        width: fit-content;
+        padding: 10px 20px;
+        background: #555;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin: 20px auto 0;
+    }
+
+    .back-btn:hover {
+        background: #e3f2fd;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container" id="resumeContent">
+    <h2>Resume</h2>
+
+    <h3>Sheetal.A.Lokam</h3>
+    <ul>
+        <li>Address: Belgaum</li>
+        <li>Email: sheetallokam@gmail.com</li>
+        <li>Mobile No: 8904493145</li>
+    </ul>
+
+    <h3>Profile Summary</h3>
+    <p>Basic Knowledge Web programming, python, DBMS, HTML, CSS, JavaScript.</p>
+
+    <h3>Career Objective</h3>
+    <p>To work with an organization where can learn new skills and increase my abilitiesfor the organizational goals as well as myself. A highly motivated and results-driven computer engineer with a strong foundation in programming skills, problem-solving abilities, 
+       and passion for innovation in a dynamic tech role, contributing to cutting-edge projects and growth in a collaborative environment.</p>
+
+    <h3>Education</h3>
+    <ul>
+        <li>Diploma in computer science and Engineering - Department of Technical Education 2021-2024</li>
+        <li>Bachelor of Technology in Computer Science – VTU University</li>
+    </ul>
+
+    <h3>Skills</h3>
+    <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>Python, DSA</li>
+        <li>MySQL, MongoDB</li>
+        <li>Java, GitHub</li>
+    </ul>
+
+    <h3>Certificate</h3>
+    <ul>
+        <li>IBM Skills</li>
+        <li>Infosys</li>
+    </ul>
+
+    <h3>Declaration</h3>
+    <p>I hereby declare that the information provided above is true and accurate to the best of my knowledge. 
+       I understand that any false information may lead to disqualification or termination.</p>
+</div>
+
+<!-- Working Download Button -->
+<a class="download-btn" onclick="generatePDF()">Download Resume PDF</a>
+
+<!-- Back to Profile -->
+<a class="back-btn" href="index.html">Back to Profile</a>
+
+<!-- JavaScript: Convert HTML to PDF -->
+<script>
+function generatePDF() {
+    const resume = document.getElementById("resumeContent");
+
+    const options = {
+        margin: 0.5,
+        filename: 'resume.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().from(resume).set(options).save();
+}
+</script>
+
+</body>
+</html>
